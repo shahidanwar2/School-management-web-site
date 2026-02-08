@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Unique Public School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Roboto', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: linear-gradient(45deg, #007bff, #28a745, #fd7e14, #007bff); 
+            background-size: 400% 400%; 
+            animation: gradientShift 10s ease infinite; 
+            color: #333; 
+            min-height: 100vh; 
+            padding: 20px; 
+        }
+        @keyframes gradientShift { 
+            0% { background-position: 0% 50%; } 
+            50% { background-position: 100% 50%; } 
+            100% { background-position: 0% 50%; } 
+        }
+        .login-container { 
+            display: flex; 
+            gap: 40px; 
+            max-width: 800px; 
+            width: 100%; 
+            margin: 0 auto; 
+            padding: 20px; 
+            transition: opacity 0.5s ease; 
+        }
+        .login-section { 
+            flex: 1; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+            text-align: center; 
+            animation: fadeIn 1s ease-in; 
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .login-section h3 { 
+            font-family: 'Poppins', sans-serif; 
+            margin-bottom: 20px; 
+            color: #007bff; 
+        }
+        .student-section h3 { color: #28a745; }
+        .admin-section h3 { color: #fd7e14; }
+        .input-group { 
+            position: relative; 
+            margin-bottom: 20px; 
+        }
+        .input-group input { 
+            padding: 15px 15px 15px 50px; 
+            border: 2px solid rgba(0,0,0,0.1); 
+            border-radius: 10px; 
+            width: 100%; 
+            background: rgba(255, 255, 255, 0.9); 
+            color: #333; 
+            font-size: 1em; 
+            transition: all 0.3s ease; 
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1); 
+            box-sizing: border-box; /* Added to prevent overflow */
+        }
+        .input-group input:focus { 
+            border-color: #007bff; 
+            transform: scale(1.02); 
+            box-shadow: 0 0 10px rgba(0, 123, 255, 0.5); 
+            outline: none; 
+        }
+        .input-group::before { 
+            content: '👤'; 
+            position: absolute; 
+            left: 15px; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            font-size: 1.2em; 
+            color: #007bff; 
+        }
+        .input-group:nth-child(2)::before { content: '🔒'; }
+        button { 
+            padding: 15px 30px; 
+            background: linear-gradient(135deg, #007bff, #0056b3); 
+            color: white; 
+            border: none; 
+            border-radius: 25px; 
+            cursor: pointer; 
+            font-weight: 500; 
+            font-size: 1em; 
+            margin: 5px; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2); 
+        }
+        button:hover { 
+            background: linear-gradient(135deg, #fd7e14, #e8680d); 
+            transform: scale(1.05); 
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3); 
+        }
+        .logout-btn { background: linear-gradient(135deg, #dc3545, #c82333); }
+        .manage-btn { background: linear-gradient(135deg, #ffc107, #e0a800); }
+        #error { 
+            color: #dc3545; 
+            margin-top: 10px; 
+            font-weight: 500; 
+            animation: shake 0.5s; 
+        }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .dashboard { 
+            display: none; 
+            margin-top: 40px; 
+            background: rgba(255, 255, 255, 0.95); 
+            padding: 30px; 
+            border-radius: 20px; 
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2); 
+            animation: fadeIn 1s ease-in; 
+        }
+        .dashboard h2 { 
+            font-family: 'Poppins', sans-serif; 
+            color: #007bff; 
+            text-align: center; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: white; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            transition: opacity 0.5s ease; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+            transition: background 0.3s; 
+        }
+        th { 
+            background: linear-gradient(135deg, #007bff, #28a745); 
+            color: white; 
+            font-weight: 700; 
+        }
+        tr:hover { background: rgba(0, 123, 255, 0.1); }
+        .selector { 
+            text-align: center; 
+            margin-bottom: 20px; 
+        }
+        .hidden { display: none; }
+        .visible { display: block; }
+    </style>
+</head>
+<body>
+    <div class="login-container" id="loginContainer">
+        <div class="login-section student-section">
+            <h3>Student Login</h3>
+            <div class="input-group">
+                <input type="text" id="studentUsername" placeholder="Username" />
+            </div>
+            <div class="input-group">
+                <input type="password" id="studentPassword" placeholder="Password" />
+            </div>
+            <button onclick="validateStudent()">Login as Student</button>
+            <p id="studentError" style="display: none;">Invalid credentials.</p>
+        </div>
+        <div class="login-section admin-section">
+            <h3>Admin Login</h3>
+            <div class="input-group">
+                <input type="text" id="adminUsername" placeholder="Username" />
+            </div>
+            <div class="input-group">
+                <input type="password" id="adminPassword" placeholder="Password" />
+            </div>
+            <button onclick="validateAdmin()">Login as Admin</button>
+            <p id="adminError" style="display: none;">Invalid credentials.</p>
+        </div>
+    </div>
+    
+    <div class="dashboard" id="dashboard">
+        <h2 id="dashboardTitle">Dashboard</h2>
+        <div class="selector" id="selector">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <div id="content"></div>
+    </div>
+    
+    <script>
+        let currentRole = null;
+        
+        function validateStudent() {
+            const username = document.getElementById('studentUsername').value;
+            const password = document.getElementById('studentPassword').value;
+            if (username === 'student' && password === 'student123') {
+                currentRole = 'student';
+                showDashboard('Student Dashboard', generateStudentContent());
+                document.getElementById('studentError').style.display = 'none';
+            } else {
+                document.getElementById('studentError').style.display = 'block';
+            }
+        }
+        
+        function validateAdmin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            if (username === 'admin' && password === 'admin123') {
+                currentRole = 'admin';
+                showDashboard('Admin Dashboard', generateAdminContent());
+                document.getElementById('adminError').style.display = 'none';
+            } else {
+                document.getElementById('adminError').style.display = 'block';
+            }
+        }
+        
+        function showDashboard(title, content) {
+            document.getElementById('loginContainer').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'block';
+            document.getElementById('dashboardTitle').innerText = title;
+            document.getElementById('content').innerHTML = content;
+        }
+        
+        function logout() {
+            currentRole = null;
+            document.getElementById('loginContainer').style.display = 'flex';
+            document.getElementById('dashboard').style.display = 'none';
+            // Clear inputs
+            document.getElementById('studentUsername').value = '';
+            document.getElementById('studentPassword').value = '';
+            document.getElementById('adminUsername').value = '';
+            document.getElementById('adminPassword').value = '';
+        }
+        
+        function generateStudentContent() {
+            return `
+                <div class="selector">
+                    <button onclick="showStudentView('fees')">View Fees</button>
+                    <button onclick="showStudentView('scores')">View Academic Scores</button>
+                </div>
+                <div id="feesView" class="hidden">
+                    <h3>Your Fees</h3>
+                    <table>
+                        <tr><th>Roll Number</th><th>Name</th><th>Grade</th><th>Tuition Fee</th><th>Other Fees</th><th>Total Fees</th></tr>
+                        <tr><td>101</td><td>John Doe</td><td>10</td><td>$500</td><td>$100</td><td>$600</td></tr>
+                    </table>
+                </div>
+                <div id="scoresView" class="hidden">
+                    <h3>Your Academic Scores</h3>
+                    <table>
+                        <tr><th>Roll Number</th><th>Name</th><th>Grade</th><th>Math Score</th><th>Science Score</th><th>English Score</th><th>Average Score</th></tr>
+                        <tr><td>101</td><td>John Doe</td><td>10</td><td>85</td><td>90</td><td>88</td><td>87.7</td></tr>
+                    </table>
+                </div>
+            `;
+        }
+        
+        function showStudentView(view) {
+            document.getElementById('feesView').classList.add('hidden');
+            document.getElementById('scoresView').classList.add('hidden');
+            document.getElementById(view + 'View').classList.remove('hidden');
+        }
+        
+        function generateAdminContent() {
+            return `
+                <div class="selector">
+                    <button class="manage-btn" onclick="addData()">Add Data</button>
+                    <button class="manage-btn" onclick="editData()">Edit Data</button>
+                </div>
+                <h3>Fees Data</h3>
+                <table id="feesTable">
+                    <tr><th>Roll Number</th><th>Name</th><th>Grade</th><th>Tuition Fee</th><th>Other Fees</th><th>Total</th></tr>
+                    <tr><td>101</td><td>John Doe</td><td>10</td><td>$500</td><td>$100</td><td>$600</td></tr>
+                    <tr><td>102</td><td>Jane Smith</td><td>9</td><td>$700</td><td>$150</td><td>$850</td></tr>
+                    <tr><td>103</td><td>Alex Lee</td><td>11</td><td>$900</td><td>$200</td><td>$1100</td></tr>
+                </table>
+                <h3>Academic Scores Data</h3>
+                <table id="scoresTable">
+                    <tr><th>Roll Number</th><th>Name</th><th>Grade</th><th>Math</th><th>Science</th><th>English</th><th>Average</th></tr>
+                    <tr><td>101</td><td>John Doe</td><td>10</td><td>85</td><td>90</td><td>88</td><td>87.7</td></tr>
+                    <tr><td>102</td><td>Jane Smith</td><td>9</td><td>92</td><td>85</td><td>91</td><td>89.3</td></tr>
+                    <tr><td>103</td><td>Alex Lee</td><td>11</td><td>78</td><td>82</td><td>80</td><td>80.0</td></tr>
+                </table>
+            `;
+        }
+        
+        function addData() {
+            const tableType = prompt('Add to Fees or Scores? (fees/scores)');
+            if (tableType === 'fees') {
+                const roll = prompt('Roll Number:');
+                const name = prompt('Name:');
+                const grade = prompt('Grade:');
+                const tuition = prompt('Tuition Fee:');
+                const other = prompt('Other Fees:');
+                const total = prompt('Total:');
+                if (roll && name && grade && tuition && other && total) {
+                    const table = document.getElementById('feesTable');
+                    const row = table.insertRow(-1);
+                    row.innerHTML = `<td>${roll}</td><td>${name}</td><td>${grade}</td><td>${tuition}</td><td>${other}</td><td>${total}</td>`;
+                }
+            } else if (tableType === 'scores') {
+                const roll = prompt('Roll Number:');
+                const name = prompt('Name:');
+                const grade = prompt('Grade:');
+                const math = prompt('Math Score:');
+                const science = prompt('Science Score:');
+                const english = prompt('English Score:');
+                const avg = prompt('Average:');
+                if (roll && name && grade && math && science && english && avg) {
+                    const table = document.getElementById('scoresTable');
+                    const row = table.insertRow(-1);
+                    row.innerHTML = `<td>${roll}</td><td>${name}</td><td>${grade}</td><td>${math}</td><td>${science}</td><td>${english}</td><td>${avg}</td>`;
+                }
+            }
+        }
+        
+        function editData() {
+            const tableType = prompt('Edit Fees or Scores? (fees/scores)');
+            const rowIndex = prompt('Row index to edit (1-based):') - 1;
+            const colIndex = prompt('Column index to edit (1-based):') - 1;
+            const newVal = prompt('New value:');
+            if (tableType && rowIndex >= 0 && colIndex >= 0 && newVal) {
+                const table = document.getElementById(tableType === 'fees' ? 'feesTable' : 'scoresTable');
+                if (table.rows[rowIndex + 1]) {
+                    table.rows[rowIndex + 1].cells[colIndex].innerText = newVal;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
